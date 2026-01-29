@@ -1,0 +1,7 @@
+<div class="caja">
+    <form [formGroup]="reactivoForm" >
+        <label for="nombre">Nombre:</label>
+        <input type="text" formControlName="nombre" name="nombre">
+        <button [disabled]="!reactivoForm.valid">Enviar</button>
+    </form>
+</div>

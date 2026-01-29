@@ -1,0 +1,16 @@
+<div class="caja">
+    <form [formGroup]="registroFrom">
+        <label for="email">Email: </label>
+        <input type="email" name="password" formControlName="email">
+        @if (registroFrom.get("email")?.invalid) {
+            <p>Email invalido</p>
+        }
+        <label for="password">Contraseña: </label>
+        <input type="password" name="password" id="password" formControlName="password">
+        @if(registroFrom.get("password")?.invalid) {
+            <p>Contraseña invalida</p>
+        }
+
+        <button [disabled]="!registroFrom.valid">Enviar</button>
+    </form>
+</div>

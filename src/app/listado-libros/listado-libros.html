@@ -1,0 +1,16 @@
+<div class="caja">
+    <h2>La librería de Laura</h2>
+    <p>Hola, ¡bienvenide a mi librería! Aquí guardo con cariño los libros que me marcaron en mi etapa lectora</p>
+    <p>¡No tengas miedo en clicar!</p>
+    <div class="estanteria">
+        @for (libro of listaLibros; track libro) {
+            <div class="libro">
+                <button class="titulo" (click)="abrirModal(libro)">{{libro.titulo}}</button>
+            </div>
+        }
+    </div>
+
+
+
+    <app-modal-libro [visible]="showModal" [messageFromFather]="messageToChild" (confirmed)="cerrarModal()"></app-modal-libro>
+</div>

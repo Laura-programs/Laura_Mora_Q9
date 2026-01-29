@@ -1,0 +1,12 @@
+.estanteria {
+    display: grid;
+    grid-template-columns: 50% 50%;
+}
+
+.libro {
+    background-color: lightcoral;
+    padding: 4px;
+    margin: 8px;
+    border-radius: 4px;
+}
+

@@ -1,0 +1,52 @@
+<div class="caja">
+  <h3>Crea una nueva tarea</h3>
+  <form [formGroup]="tareaForm" (ngSubmit)="enviar()">
+      <label for="nombre">Nombre:</label>
+      <input type="text" name="nombre" id="nombre" formControlName="nombre"/>
+      @if (tareaForm.get("nombre")?.invalid && tareaForm.get("nombre")?.touched) {
+        <p>El nombre es obligatorio</p>
+      }
+      <label for="fechaIni">Fecha inicio:</label>
+      <input type="date" name="fechaIni" id="fechaIni" formControlName="fechaIni"/>
+      @if(tareaForm.get("fechaIni")?.invalid && tareaForm.get("fechaIni")?.touched) {
+        <p>Recuerda poner cuando empieza</p>
+      }
+      <label for="fechaFin">Fecha fin:</label>
+      <input type="date" name="fechaFin" id="fechaFin" formControlName="fechaFin"/>
+      @if(tareaForm.get("fechaFin")?.invalid && tareaForm.get("fechaFin")?.touched) {
+        <p>Indica la fecha final</p>
+      }
+      <label for="prioridad">Prioridad:</label>
+      <div id="prio" role="form">
+        <label for="alta">Alta</label>
+        <input type="radio" value="alta" formControlName="prioridad"/>
+        <label for="media">Media</label>
+        <input type="radio" value="media" formControlName="prioridad"/>
+        <label for="baja">Baja</label>
+        <input type="radio" value="baja" formControlName="prioridad"/>
+      </div>
+      @if(tareaForm.get("prioridad")?.invalid && tareaForm.get("prioridad")?.touched) {
+        <p>Necesito saber la prioridad</p>
+        <p>{{prioridad}}</p>
+      }
+
+      <label for="estado">Estado:</label>
+      <select name="estado" id="estado" formControlName="estado">
+        <option id="sinEmpezar">Sin empezar</option>
+        <option id="enProceso">En proceso</option>
+        <option id="completada">Completada</option>
+      </select>
+      @if(tareaForm.get("estado")?.invalid && tareaForm.get("estado")?.touched) {
+        <p>Tienes que decir el estado</p>
+      }
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" rows="4" cols="50" formControlName="descripcion"></textarea>
+      @if(tareaForm.get("descripcion")?.invalid && tareaForm.get("descripcion")?.touched) {
+        <p>La descripción es obligatoria</p>
+      }
+      <div role="button">
+        <button id="crear" type="submit" [disabled]="!tareaForm.valid">Crear</button>
+        <button id="limpiar" type="reset">Limpiar</button>
+      </div>
+  </form>
+</div>

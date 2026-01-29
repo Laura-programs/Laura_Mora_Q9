@@ -1,0 +1,18 @@
+@if (visible) {
+  <div class="overlay">
+    <div class="modal">
+      <h2>{{ title }}</h2>
+      <div class="cuerpo">
+        <p>Título: {{messageFromFather.titulo}}</p>
+        <p>Autor: {{messageFromFather.autor}}</p>
+        <p>Año de publicación: {{messageFromFather.anyoPubli}}</p>
+        <p>Editorial: {{messageFromFather.editorial}}</p>
+        <p>Páginas: {{messageFromFather.paginas}}</p>
+        <p>Descripción: {{messageFromFather.descripcion}}</p>
+        <div class="acciones">
+          <button (click)="confirm()">¡Gracias!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
